@@ -11,17 +11,29 @@ const tvControls = [$("remote"), ...document.querySelectorAll("#type *")];
 async function connect(address) {
   tv = null;
   tvControls.forEach((control) => (control.disabled = true));
+  $("tv-help").hidden = true;
   say("tv-note", "連線中…如果瀏覽器詢問，請允許連到區域網路。");
   try {
     const next = new Roku(address);
     await next.open();
-    tv = next;
-    tvControls.forEach((control) => (control.disabled = false));
+    useRemote(next);
     say("tv-note", "電視有回應。請按方向鍵，看電視有沒有動。瀏覽器不會告訴網頁電視是否接受按鍵；如果沒有動，請把電視的「設定 > 系統 > 進階系統設定 > 行動應用程式控制」改成啟用。", "good");
     try { localStorage.setItem("address", address); } catch { /* not kept */ }
   } catch (e) {
     say("tv-note", e.message, "bad");
+    $("tv-direct").href = `http://${address}:8060/query/device-info`;
+    $("tv-details").textContent = `${e.details}\n${navigator.userAgent}`;
+    $("tv-anyway").onclick = () => {
+      useRemote(new Roku(address));
+      say("tv-note", "遙控器已啟用。請按方向鍵，看電視有沒有動。");
+    };
+    $("tv-help").hidden = false;
   }
+}
+
+function useRemote(roku) {
+  tv = roku;
+  tvControls.forEach((control) => (control.disabled = false));
 }
 
 const act = (what) => tv && what(tv).catch((e) => say("tv-note", e.message, "bad"));

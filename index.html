@@ -26,6 +26,15 @@
       <button class="primary">連線</button>
     </form>
     <p id="tv-note" class="note" role="status">IP 在電視的「設定 > 網路 > 關於」。瀏覽器會詢問是否允許連到區域網路，請按允許。</p>
+    <div id="tv-help" class="help" hidden>
+      <p><strong>找出原因：</strong><a id="tv-direct" target="_blank" rel="noreferrer">用新分頁直接開啟電視的資訊</a></p>
+      <ul>
+        <li><strong>看到一頁文字（XML）：</strong>網路正常，是瀏覽器擋下了網頁。</li>
+        <li><strong>也打不開：</strong>電腦連不到電視。請檢查 IP、關閉 VPN，並確認兩者在同一個網路，而且不是訪客 Wi-Fi。</li>
+      </ul>
+      <button id="tv-anyway" type="button">仍然啟用遙控器</button>
+      <details><summary>技術資訊</summary><pre id="tv-details" class="details"></pre></details>
+    </div>
     <fieldset id="remote" disabled aria-label="遙控器">
       <div class="keys side"><button data-key="Back">返回</button><button data-key="Home">首頁</button><button data-key="Info">＊ 選項</button><button data-key="InstantReplay">重播</button></div>
       <div class="pad">

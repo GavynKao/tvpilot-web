@@ -36,6 +36,7 @@ export class Roku {
   }
 
   async request(method, path, timeout = 10000) {
+    const started = performance.now();
     try {
       await fetch(this.base + path, {
         method, mode: "no-cors", cache: "no-store", credentials: "omit",
@@ -43,10 +44,14 @@ export class Roku {
         signal: AbortSignal.timeout(timeout),
       });
     } catch (e) {
-      if ((await localNetworkPermission()) === "denied") {
-        throw new Error("瀏覽器不允許這個網頁連到區網。請按網址列左邊的圖示，允許「區域網路」，再重新整理");
-      }
-      throw new Error(e.name === "TimeoutError" ? "電視沒有在時間內回應" : "連不到電視。請確認 IP、使用新版 Chrome 或 Edge、電腦和電視在同一個網路，並先關閉 VPN");
+      const permission = await localNetworkPermission();
+      const seconds = ((performance.now() - started) / 1000).toFixed(1);
+      let text = "連不到電視，瀏覽器沒有收到這個位址的回應";
+      if (permission === "denied") text = "瀏覽器不允許這個網頁連到區網。請按網址列左邊的圖示，允許「區域網路」，再重新整理";
+      else if (permission === null) text = "這個瀏覽器不支援從網頁連到區網。請改用新版的 Chrome 或 Edge";
+      else if (e.name === "TimeoutError") text = "電視沒有在時間內回應";
+      // A TV that answers anything, "403 Forbidden" included, does not end up here.
+      throw Object.assign(new Error(text), { details: `${e.name}: ${e.message} | ${seconds} s | permission: ${permission}` });
     }
   }
 

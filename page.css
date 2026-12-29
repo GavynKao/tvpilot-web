@@ -18,3 +18,4 @@ fieldset{border:0;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1
 .pad [data-key=Up]{grid-area:1/2}.pad [data-key=Left]{grid-area:2/1}.pad [data-key=Select]{grid-area:2/2}.pad [data-key=Right]{grid-area:2/3}.pad [data-key=Down]{grid-area:3/2}
 pre{height:260px;overflow:auto;margin:12px 0 0;padding:12px;background:#0d0f15;color:#d6dbe8;border-radius:8px;font:13px/1.5 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr);padding-inline:16px}}
+.help{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:8px;font-size:14px}.help p,.help ul{margin:0 0 10px}.help ul{padding-left:20px}.help a{color:light-dark(#4a3bd0,#b3a9ff)}.help details{margin-top:10px}.details{height:auto;margin-top:6px;font-size:12px}
