@@ -3,60 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TVPilot 網頁遙控器</title>
-<meta name="description" content="在瀏覽器裡控制區網內的 Roku、看擷取卡畫面、收發 UART。不用安裝。">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src http://*:8060; base-uri 'none'; form-action 'none'">
+<title>TVPilot 入口</title>
+<meta name="description" content="輸入樹莓派的 IP，開啟上面的 TVPilot。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="page.css">
 </head>
 <body>
-<header><h1>TVPilot</h1><p>請用電腦版的 Chrome 或 Edge 開啟。畫面、日誌和電視 IP 只留在這台電腦。</p></header>
 <main>
-  <section id="screen-section" aria-labelledby="screen-title">
-    <h2 id="screen-title">電視畫面</h2>
-    <div class="screen"><video id="video" autoplay muted playsinline></video><p id="video-empty">尚未開啟擷取卡</p></div>
-    <div class="row"><button id="video-start">開啟擷取卡</button><select id="video-select" aria-label="視訊來源" hidden></select><button id="video-stop" hidden>停止</button></div>
-    <p id="video-note" class="note" role="status">擷取卡會顯示成一台攝影機。</p>
-  </section>
-
-  <section aria-labelledby="tv-title">
-    <h2 id="tv-title">Roku</h2>
-    <form id="connect" class="row">
-      <input id="address" aria-label="電視 IP" placeholder="電視 IP，例如 192.168.1.20" autocomplete="off" spellcheck="false" required>
-      <button class="primary">連線</button>
-    </form>
-    <p id="tv-note" class="note" role="status">IP 在電視的「設定 > 網路 > 關於」。瀏覽器會詢問是否允許連到區域網路，請按允許。</p>
-    <div id="tv-help" class="help" hidden>
-      <p><strong>找出原因：</strong><a id="tv-direct" target="_blank" rel="noreferrer">用新分頁直接開啟電視的資訊</a></p>
-      <ul>
-        <li><strong>看到一頁文字（XML）：</strong>網路正常，是瀏覽器擋下了網頁。</li>
-        <li><strong>也打不開：</strong>電腦連不到電視。請檢查 IP、關閉 VPN，並確認兩者在同一個網路，而且不是訪客 Wi-Fi。</li>
-      </ul>
-      <button id="tv-anyway" type="button">仍然啟用遙控器</button>
-      <details><summary>技術資訊</summary><pre id="tv-details" class="details"></pre></details>
-    </div>
-    <fieldset id="remote" disabled aria-label="遙控器">
-      <div class="keys side"><button data-key="Back">返回</button><button data-key="Home">首頁</button><button data-key="Info">＊ 選項</button><button data-key="InstantReplay">重播</button></div>
-      <div class="pad">
-        <button data-key="Up" aria-label="上">▲</button><button data-key="Left" aria-label="左">◀</button><button data-key="Select" class="primary">OK</button><button data-key="Right" aria-label="右">▶</button><button data-key="Down" aria-label="下">▼</button>
-      </div>
-      <div class="keys side"><button data-key="VolumeUp">音量＋</button><button data-key="VolumeDown">音量－</button><button data-key="VolumeMute">靜音</button><button data-key="Play">播放／暫停</button></div>
-    </fieldset>
-    <p class="note">連線後也能用鍵盤：方向鍵、Enter 確定、Backspace 返回、H 首頁、空白鍵播放。</p>
-    <form id="type" class="row"><input id="text" aria-label="要輸入的文字" placeholder="在電視上輸入文字" autocomplete="off" disabled><button disabled>送出</button></form>
-  </section>
-
-  <section class="wide" aria-labelledby="uart-title">
-    <h2 id="uart-title">UART 日誌</h2>
-    <div class="row">
-      <label for="baud">鮑率</label>
-      <select id="baud"><option>9600</option><option>38400</option><option>57600</option><option selected>115200</option><option>230400</option><option>460800</option><option>921600</option><option>1500000</option></select>
-      <button id="uart-open">選擇連接埠</button><button id="uart-close" hidden>中斷</button><button id="uart-clear">清除</button><button id="uart-save">下載日誌</button>
-    </div>
-    <p id="uart-note" class="note" role="status"></p>
-    <pre id="log" tabindex="0" aria-label="UART 日誌"></pre>
-    <form id="uart-send" class="row"><input id="command" aria-label="UART 指令" placeholder="送出指令" autocomplete="off" spellcheck="false" disabled><button disabled>送出</button></form>
-  </section>
+  <h1>TVPilot</h1>
+  <form id="open">
+    <label for="address">樹莓派的 IP</label>
+    <input id="address" placeholder="例如 192.168.1.20" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" required>
+    <button>開啟</button>
+  </form>
+  <p id="note" role="status">這台裝置要和樹莓派在同一個網路，而且不要開 VPN。</p>
+  <details>
+    <summary>打不開怎麼辦？</summary>
+    <ul>
+      <li>確認樹莓派已開機，並等 1 分鐘再試。</li>
+      <li>不要用行動網路或訪客 Wi-Fi。</li>
+      <li>IP 可能變了，請到路由器的 App 查看，或改填 <code>tvpilot.local</code>。</li>
+      <li>瀏覽器警告連線不安全時，選擇繼續前往。家裡的連線沒有加密，請只在信任的網路使用。</li>
+    </ul>
+  </details>
 </main>
 <script type="module" src="page.js"></script>
 </body>
